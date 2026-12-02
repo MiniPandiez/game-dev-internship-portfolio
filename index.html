@@ -1,7 +1,267 @@
-document.addEventListener("DOMContentLoaded", () => {
-  const yearElement = document.getElementById("year");
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-});
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniPandiez | Gameplay Programmer</title>
+    <meta
+      name="description"
+      content="Portfolio of a gameplay programmer: a C++ entity simulation, a Python data pipeline, and a price scraper, all with tests and CI."
+    />
+    <meta name="theme-color" content="#08111f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="MiniPandiez | Gameplay Programmer" />
+    <meta
+      property="og:description"
+      content="A C++ entity simulation, a Python data pipeline, and a price scraper, all with tests and CI."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236ee7f9'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='700' text-anchor='middle' fill='%2306131d' font-family='sans-serif'%3EM%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="background-glow glow-1" aria-hidden="true"></div>
+    <div class="background-glow glow-2" aria-hidden="true"></div>
 
+    <header class="site-header">
+      <nav class="nav container" aria-label="Primary">
+        <div class="brand" aria-hidden="true">MP</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="button button-secondary" href="#projects">View Projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero container">
+        <div class="hero-copy">
+          <p class="eyebrow">Gameplay Programmer &middot; C++ &middot; Systems</p>
+          <h1>Gameplay systems built with clean logic and tests behind them.</h1>
+          <p class="hero-text">
+            I write C++ and Python with a focus on simulation, spatial reasoning, and data
+            pipelines. Each project below is public, runs from a README, and has automated tests.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">View Projects</a>
+            <a class="button button-secondary" href="#contact">Contact</a>
+          </div>
+
+          <ul class="hero-stats" aria-label="Project facts">
+            <li><strong>3</strong><span>Featured projects</span></li>
+            <li><strong>500</strong><span>Entities in the C++ simulation</span></li>
+            <li><strong>120k</strong><span>Synthetic records in the data pipeline</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-card">
+            <div class="mini-label">Current Focus</div>
+            <h3>Simulation &amp; Systems</h3>
+            <ul>
+              <li>Collision detection and response</li>
+              <li>Deterministic, testable simulation code</li>
+              <li>Data validation and pipelines</li>
+              <li>Automated tests and CI</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>Code that is readable, deterministic, and easy to test.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="text-card">
+            <p>
+              I enjoy the gameplay layer: movement, collision, and the rules that make a system
+              predictable. I prefer simple designs that I can test, then optimize once measurements
+              show where the time goes.
+            </p>
+            <p>
+              My projects emphasize reproducible results: seeded randomness, tests that check
+              behavior rather than implementation, and CI that runs on every push.
+            </p>
+          </div>
+          <div class="highlights-card">
+            <h3>Core strengths</h3>
+            <ul>
+              <li>C++17 and CMake</li>
+              <li>Vector math and collision response</li>
+              <li>Python data pipelines and testing</li>
+              <li>Memory-aware data layout and bitmask flags</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="section section-alt">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Skills</p>
+            <h2>Tools and technical knowledge.</h2>
+          </div>
+
+          <div class="skills-grid">
+            <div class="skill-card">
+              <h3>Programming</h3>
+              <ul>
+                <li>C++</li>
+                <li>Python</li>
+                <li>SQL</li>
+                <li>C#</li>
+                <li>Lua</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <h3>Game Systems</h3>
+              <ul>
+                <li>Gameplay mechanics</li>
+                <li>AI steering behaviors</li>
+                <li>Collision detection</li>
+                <li>Impulse-based physics</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <h3>Math &amp; Low-Level</h3>
+              <ul>
+                <li>Linear algebra</li>
+                <li>Vector math</li>
+                <li>Memory layout</li>
+                <li>Bitfields</li>
+              </ul>
+            </div>
+
+            <div class="skill-card">
+              <h3>Engineering</h3>
+              <ul>
+                <li>Unit testing</li>
+                <li>GitHub Actions CI</li>
+                <li>CMake builds</li>
+                <li>Git and version control</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section container">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2>Public projects with source, tests, and CI.</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card featured">
+            <div class="project-tag">C++ Simulation</div>
+            <h3>Sandbox Entity Mechanics</h3>
+            <p>
+              A deterministic simulation of 500 autonomous entities with grid-based collision
+              detection, impulse-based collision response, and bitmask behavior flags. Exports
+              per-frame state to CSV and plots it with Python.
+            </p>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>C++17</li>
+              <li>CMake</li>
+              <li>Python</li>
+            </ul>
+            <p class="project-links">
+              <a
+                class="project-link"
+                href="https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Data Pipeline</div>
+            <h3>TTC Delay Patterns Analysis</h3>
+            <p>
+              A pipeline that validates TTC-style delay logs, counts every rejected row by reason,
+              and charts delays by hour, weekday, route, and location. Runs on synthetic data.
+            </p>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>Python</li>
+              <li>pandas</li>
+              <li>pytest</li>
+            </ul>
+            <p class="project-links">
+              <a
+                class="project-link"
+                href="https://github.com/MiniPandiez/ttc-delay-patterns-analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Web Scraping</div>
+            <h3>Price Scraper</h3>
+            <p>
+              Scrapes Amazon and Best Buy prices with fixture-tested parsers, stores price history
+              in SQLite, and records an alert when a price drops, optionally to a target.
+            </p>
+            <ul class="tech-list" aria-label="Technologies">
+              <li>Python</li>
+              <li>SQLite</li>
+              <li>BeautifulSoup</li>
+            </ul>
+            <p class="project-links">
+              <a
+                class="project-link"
+                href="https://github.com/MiniPandiez/data-pipeline-web-scraper"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View on GitHub</a
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section container">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2>See the code, or get in touch through GitHub.</h2>
+          </div>
+          <div class="contact-actions">
+            <a
+              class="button button-primary"
+              href="https://github.com/MiniPandiez"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub Profile</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>&copy; <span id="year">2026</span> MiniPandiez</p>
+        <p>Gameplay Programmer &middot; Systems &amp; Simulation</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

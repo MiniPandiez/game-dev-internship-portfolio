@@ -1,279 +1,620 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Game Development Internship Portfolio showcasing gameplay programming, systems scripting, and engine experience."
-    />
-    <title>Alex Carter | Game Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="background-glow glow-1"></div>
-    <div class="background-glow glow-2"></div>
+* {
+  box-sizing: border-box;
+}
 
-    <header class="site-header">
-      <nav class="nav container">
-        <div class="brand">AC</div>
-        <div class="nav-links">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <a class="button button-secondary" href="#contact">Hire Me</a>
-      </nav>
-    </header>
+:root {
+  --bg: #08111f;
+  --bg-soft: #111d2f;
+  --panel: rgba(17, 29, 47, 0.85);
+  --panel-strong: rgba(22, 38, 60, 0.96);
+  --card: rgba(15, 23, 36, 0.9);
+  --line: rgba(148, 163, 184, 0.18);
+  --text: #edf6ff;
+  --muted: #9bb1c9;
+  --primary: #6ee7f9;
+  --primary-strong: #3dd9ff;
+  --accent: #a78bfa;
+  --highlight: #86efac;
+  --shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
 
-    <main>
-      <section class="hero container">
-        <div class="hero-copy">
-          <p class="eyebrow">Gameplay Programmer • Systems Designer • C++ Developer</p>
-          <h1>Building playable systems, mechanics, and memorable game flow.</h1>
-          <p class="hero-text">
-            I’m a gameplay-focused developer passionate about creating clean, functional game logic,
-            fast iteration, and polished player experiences. My work blends strong C++ fundamentals,
-            spatial reasoning, and practical engineering for modern game development.
-          </p>
+html {
+  scroll-behavior: smooth;
+}
 
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projects">View Projects</a>
-            <a class="button button-secondary" href="#contact">Contact</a>
-          </div>
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(61, 217, 255, 0.16), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(167, 139, 250, 0.18), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-          <ul class="hero-stats" aria-label="Key strengths">
-            <li><strong>4+</strong><span>Gameplay prototypes</span></li>
-            <li><strong>2+</strong><span>Game jam / personal projects</span></li>
-            <li><strong>5+</strong><span>Languages & tools</span></li>
-          </ul>
-        </div>
+img {
+  max-width: 100%;
+  display: block;
+}
 
-        <div class="hero-panel">
-          <div class="panel-card">
-            <div class="mini-label">Current Focus</div>
-            <h3>Gameplay Systems & Mechanics</h3>
-            <ul>
-              <li>Player controller logic</li>
-              <li>Weapon and combat flow</li>
-              <li>AI and checkpoint systems</li>
-              <li>Level scripting and progression</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-      <section id="about" class="section container">
-        <div class="section-heading">
-          <p class="eyebrow">About Me</p>
-          <h2>Game developer with a strong foundation in code, systems, and iteration.</h2>
-        </div>
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-        <div class="about-grid">
-          <div class="text-card">
-            <p>
-              I enjoy solving problems at the gameplay layer: making mechanics readable,
-              systems robust, and level flow satisfying to play. My work emphasizes clean logic
-              and practical implementation over flashy visuals alone.
-            </p>
-            <p>
-              I’m comfortable working with low-level concepts, memory-aware design, and mathematical
-              reasoning for gameplay, movement, collision, and spatial systems. I’ve built prototypes
-              and personal projects that demonstrate real logic and interactivity.
-            </p>
-          </div>
-          <div class="highlights-card">
-            <h3>Core strengths</h3>
-            <ul>
-              <li>Strong C++ fundamentals</li>
-              <li>Linear algebra and spatial reasoning</li>
-              <li>Low-level systems understanding</li>
-              <li>Unreal Engine, Unity, and custom engine workflows</li>
-              <li>Mechanical design and rules-driven gameplay</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+.container {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+}
 
-      <section id="skills" class="section section-alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Skills</p>
-            <h2>Tools and technical knowledge for gameplay development.</h2>
-          </div>
+.background-glow {
+  position: fixed;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
 
-          <div class="skills-grid">
-            <div class="skill-card">
-              <h3>Programming</h3>
-              <ul>
-                <li>C++</li>
-                <li>C#</li>
-                <li>Lua</li>
-                <li>Python</li>
-                <li>Unreal Blueprints</li>
-              </ul>
-            </div>
+.glow-1 {
+  top: -10rem;
+  left: -5rem;
+  background: rgba(61, 217, 255, 0.45);
+}
 
-            <div class="skill-card">
-              <h3>Game Systems</h3>
-              <ul>
-                <li>Gameplay mechanics</li>
-                <li>Input and controls</li>
-                <li>AI behavior</li>
-                <li>Level scripting</li>
-                <li>Abilities and weapons</li>
-              </ul>
-            </div>
+.glow-2 {
+  right: -10rem;
+  bottom: 0;
+  background: rgba(167, 139, 250, 0.42);
+}
 
-            <div class="skill-card">
-              <h3>Math & Low-Level</h3>
-              <ul>
-                <li>Linear algebra</li>
-                <li>Vector math</li>
-                <li>Memory layout</li>
-                <li>Bitfields</li>
-                <li>Data-oriented thinking</li>
-              </ul>
-            </div>
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
 
-            <div class="skill-card">
-              <h3>Engines & Tools</h3>
-              <ul>
-                <li>Visual Studio</li>
-                <li>Unreal Engine</li>
-                <li>Unity</li>
-                <li>Radiant / custom tools</li>
-                <li>Git and version control</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+.site-header {
+  padding: 1.2rem 0;
+}
 
-      <section id="projects" class="section container">
-        <div class="section-heading">
-          <p class="eyebrow">Portfolio</p>
-          <h2>Gameplay-focused project samples and prototypes.</h2>
-        </div>
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: rgba(9, 15, 24, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.8rem 1.2rem;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
 
-        <div class="projects-grid">
-          <article class="project-card featured">
-            <div class="project-tag">Gameplay Prototype</div>
-            <h3>Combat Flow Sandbox</h3>
-            <p>
-              A fast-paced prototype built around movement, melee timing, enemy reactions,
-              and responsive player feedback. Focused on readable combat rules and clean systems logic.
-            </p>
-            <ul>
-              <li>Combat state management</li>
-              <li>Enemy AI behavior</li>
-              <li>Damage and timing systems</li>
-            </ul>
-          </article>
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #06131d;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
 
-          <article class="project-card">
-            <div class="project-tag">Systems</div>
-            <h3>Ability System Prototype</h3>
-            <p>
-              Modular ability design for cooldowns, status effects, and scaling interactions.
-              Built to be easy to extend and tune during iteration.
-            </p>
-            <ul>
-              <li>Ability data-driven design</li>
-              <li>State transitions</li>
-              <li>Reusability and iteration</li>
-            </ul>
-          </article>
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
 
-          <article class="project-card">
-            <div class="project-tag">Level Flow</div>
-            <h3>Vertical Encounter Layout</h3>
-            <p>
-              A playable level flow prototype designed around pacing, progression, and encounter readability.
-              Emphasizes player understanding and challenge tuning in a compact environment.
-            </p>
-            <ul>
-              <li>Encounter pacing</li>
-              <li>Progression logic</li>
-              <li>Playtesting-driven design</li>
-            </ul>
-          </article>
-        </div>
-      </section>
+.nav-links a {
+  transition: color 0.2s ease;
+}
 
-      <section id="experience" class="section section-alt">
-        <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow">Experience</p>
-            <h2>Demonstrated skills through prototypes, jams, and personal projects.</h2>
-          </div>
+.nav-links a:hover {
+  color: var(--text);
+}
 
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-date">2023 — Present</div>
-              <div class="timeline-content">
-                <h3>Gameplay and Systems Prototyping</h3>
-                <p>
-                  Built personal gameplay experiments centered around mechanics, logic, and scripted behaviors.
-                  Focused on clean implementation, controllable systems, and playability over high-fidelity visuals.
-                </p>
-              </div>
-            </div>
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.9rem 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
 
-            <div class="timeline-item">
-              <div class="timeline-date">2022 — 2023</div>
-              <div class="timeline-content">
-                <h3>Game Jam and Iteration Projects</h3>
-                <p>
-                  Participated in game jam-style projects using available engines and tools to rapidly prototype ideas,
-                  tune mechanics, and improve level flow based on testing feedback.
-                </p>
-              </div>
-            </div>
+.button:hover {
+  transform: translateY(-1px);
+}
 
-            <div class="timeline-item">
-              <div class="timeline-date">2021 — 2022</div>
-              <div class="timeline-content">
-                <h3>Technical Foundations</h3>
-                <p>
-                  Strengthened understanding of low-level principles, mathematics, and structured programming through
-                  personal study and project work in C++, C#, and scripting environments.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+.button-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+  color: #041823;
+  box-shadow: 0 18px 30px rgba(61, 217, 255, 0.2);
+}
 
-      <section id="contact" class="section container">
-        <div class="contact-card">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2>Let’s build interactive, polished gameplay experiences together.</h2>
-          </div>
-          <div class="contact-actions">
-            <a class="button button-primary" href="mailto:alex.carter.dev@example.com">Email Me</a>
-            <a class="button button-secondary" href="https://github.com/yourusername" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-        </div>
-      </section>
-    </main>
+.button-secondary {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+}
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>© <span id="year"></span> Alex Carter</p>
-        <p>Gameplay Programmer • Systems & Mechanics</p>
-      </div>
-    </footer>
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 4.5rem 0 2rem;
+}
 
-    <script src="script.js"></script>
-  </body>
-</html>
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 1rem;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+}
+
+.hero-text {
+  max-width: 60ch;
+  margin-top: 1.2rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero-stats {
+  margin-top: 2.4rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 34rem;
+}
+
+.hero-stats li {
+  background: rgba(17, 29, 47, 0.7);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1rem 1rem 0.9rem;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.hero-stats span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.hero-panel {
+  display: flex;
+  justify-content: center;
+}
+
+.panel-card {
+  width: min(100%, 24rem);
+  background: linear-gradient(180deg, rgba(17, 29, 47, 0.92), rgba(9, 15, 24, 0.96));
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.mini-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--highlight);
+  text-transform: uppercase;
+}
+
+.panel-card h3 {
+  margin: 0.8rem 0 1rem;
+  font-size: 1.7rem;
+}
+
+.panel-card ul {
+  display: grid;
+  gap: 0.75rem;
+  padding-left: 1rem;
+  color: var(--muted);
+  list-style: disc;
+}
+
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background: rgba(9, 15, 24, 0.42);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  margin-bottom: 2rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+  max-width: 18ch;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1.5rem;
+}
+
+.text-card,
+.highlights-card,
+.skill-card,
+.project-card,
+.timeline-content,
+.contact-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  box-shadow: var(--shadow);
+}
+
+.text-card,
+.highlights-card {
+  padding: 1.5rem;
+}
+
+.text-card p {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.text-card p:last-child {
+  margin-bottom: 0;
+}
+
+.highlights-card h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.highlights-card ul {
+  display: grid;
+  gap: 0.7rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+.highlights-card li::before {
+  content: "•";
+  color: var(--primary);
+  margin-right: 0.6rem;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.skill-card {
+  padding: 1.3rem;
+}
+
+.skill-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.8rem;
+  font-size: 1.15rem;
+}
+
+.skill-card ul {
+  display: grid;
+  gap: 0.6rem;
+  color: var(--muted);
+}
+
+.skill-card li {
+  position: relative;
+  padding-left: 0.9rem;
+}
+
+.skill-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.project-card {
+  padding: 1.5rem;
+}
+
+.project-card.featured {
+  background: linear-gradient(180deg, rgba(17, 29, 47, 0.94), rgba(10, 18, 30, 0.94));
+  border-color: rgba(110, 231, 249, 0.4);
+}
+
+.project-tag {
+  display: inline-flex;
+  border: 1px solid rgba(110, 231, 249, 0.3);
+  background: rgba(110, 231, 249, 0.08);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-card h3 {
+  margin: 1rem 0 0.8rem;
+  font-size: 1.4rem;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.project-card ul {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.55rem;
+  color: var(--muted);
+  list-style: disc;
+  padding-left: 1.15rem;
+}
+
+.timeline {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.timeline-date {
+  color: var(--primary);
+  font-weight: 700;
+  padding-top: 1rem;
+}
+
+.timeline-content {
+  padding: 1.4rem 1.5rem;
+}
+
+.timeline-content h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.timeline-content p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.7rem 1.8rem;
+  background: radial-gradient(circle at top left, rgba(61, 217, 255, 0.12), transparent 35%), var(--panel-strong);
+}
+
+.contact-card h2 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.site-footer {
+  padding: 1.5rem 0 3rem;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+@media (max-width: 960px) {
+  .hero,
+  .about-grid,
+  .skills-grid,
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    justify-content: flex-start;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .nav {
+    border-radius: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats,
+  .about-grid,
+  .skills-grid,
+  .timeline-item,
+  .contact-card {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-stats {
+    display: grid;
+  }
+
+  .timeline-item {
+    display: block;
+  }
+
+  .contact-card {
+    display: block;
+  }
+
+  .contact-actions {
+    margin-top: 1rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button,
+  .nav-links a {
+    transition: none;
+  }
+}
+
+
+
+/* Accessibility and project links */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+  background: var(--primary);
+  color: #041823;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 0.4rem;
+}
+
+.project-links {
+  margin-top: 1.2rem;
+}
+
+.project-link {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+.project-card .tech-list {
+  margin-top: 1rem;
+  padding-left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.project-card .tech-list li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}

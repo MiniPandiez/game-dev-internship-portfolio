@@ -1,29 +1,26 @@
-# Game Development Internship Portfolio
+# Game Development Portfolio
 
-A single-page portfolio site for a game development internship candidate, focused on gameplay programming, engine work, and systems scripting.
+A single-page portfolio site for a gameplay programmer. It presents three public projects, each with source, tests, and CI.
 
-## Overview
+## Projects shown
 
-The site covers:
+- [Sandbox Entity Mechanics](https://github.com/MiniPandiez/Sandbox-Entity-Mechanics-Prototype): C++17 simulation with grid-based collision detection
+- [TTC Delay Patterns Analysis](https://github.com/MiniPandiez/ttc-delay-patterns-analysis): Python data pipeline with row validation
+- [Price Scraper](https://github.com/MiniPandiez/data-pipeline-web-scraper): Amazon and Best Buy price tracking with SQLite
 
-- C++ gameplay programming
-- C#, Lua, Python, and Unreal Blueprints
-- Linear algebra and spatial reasoning
-- Memory layout, bitfields, and low-level systems
-- Unreal Engine, Unity, and custom engine workflows
-- Playable prototypes, game jams, and mechanics-focused projects
+## Features
 
-## Goals
-
-- Show gameplay programming skills
-- Emphasize systems, logic, and level flow
-- Work well on GitHub Pages or as a personal site
+- Responsive layout that works down to phone width
+- Skip link, labeled navigation, and visible keyboard focus styles
+- Page description and Open Graph tags
+- No third-party requests: system fonts and an inline favicon
+- No build step or dependencies
 
 ## Files
 
-- `index.html`: landing page
+- `index.html`: page content
 - `styles.css`: styling and layout
-- `script.js`: interactivity
+- `script.js`: sets the footer year
 
 ## Local preview
 
@@ -35,15 +32,9 @@ python -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## Customization
+## Customizing
 
-Replace the placeholder text in `index.html` with your:
-
-- name
-- contact links
-- project names
-- personal summary
-- portfolio links
+Edit `index.html` to change the site name (`MiniPandiez`), the project cards, the skills lists, and the GitHub links. Keep the skills lists limited to what you can discuss in an interview.
 
 ## License
 
