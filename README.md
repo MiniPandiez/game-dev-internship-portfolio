@@ -1,42 +1,44 @@
 # Game Development Internship Portfolio
 
-A polished, single-page portfolio website for a game development internship candidate focused on gameplay programming, engine work, and systems scripting.
+A single-page portfolio site for a game development internship candidate, focused on gameplay programming, engine work, and systems scripting.
 
 ## Overview
-This project presents a candidate with experience in:
+
+The site covers:
+
 - C++ gameplay programming
 - C#, Lua, Python, and Unreal Blueprints
 - Linear algebra and spatial reasoning
-- Memory layout, bitfields, and low-level systems understanding
+- Memory layout, bitfields, and low-level systems
 - Unreal Engine, Unity, and custom engine workflows
 - Playable prototypes, game jams, and mechanics-focused projects
 
-## Project goals
-- Showcase technical gameplay programming strengths
-- Emphasize systems, logic, and level flow over art fidelity
-- Present a strong internship-ready portfolio profile
-- Provide a nice visual design suitable for GitHub Pages or a personal portfolio site
+## Goals
+
+- Show gameplay programming skills
+- Emphasize systems, logic, and level flow
+- Work well on GitHub Pages or as a personal site
 
 ## Files
-- `index.html` — portfolio landing page
-- `styles.css` — styling and layout
-- `script.js` — small interactivity
+
+- `index.html`: landing page
+- `styles.css`: styling and layout
+- `script.js`: interactivity
 
 ## Local preview
-Open `index.html` directly in a browser, or use a local static server:
+
+Open `index.html` in a browser, or run a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit:
-
-```text
-http://localhost:8000
-```
+Then visit `http://localhost:8000`.
 
 ## Customization
-Update the text in `index.html` with your real:
+
+Replace the placeholder text in `index.html` with your:
+
 - name
 - contact links
 - project names
@@ -44,4 +46,5 @@ Update the text in `index.html` with your real:
 - portfolio links
 
 ## License
-MIT
+
+MIT. See [LICENSE](LICENSE).
